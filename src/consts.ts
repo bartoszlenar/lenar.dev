@@ -1,6 +1,5 @@
 export type CollectionName = "blog" | "projects" | "talks";
 
-
 export type GlobalSite = {
   title: string;
   description: string;
@@ -20,19 +19,18 @@ export const GLOBAL: GlobalSite = {
   logo: {
     darkThemeSrc: "/logo/lenardev_logo_dark.svg",
     lightThemeSrc: "/logo/lenardev_logo_light.svg",
-  }
+  },
 };
 
-
-type CollectionSite =  {
+type CollectionSite = {
   pageSize: number;
 };
 
-type HomeSite =  {
+type HomeSite = {
   blogEntries?: number;
   projectEntries?: number;
   talkEntries?: number;
-}
+};
 
 export const HOME: HomeSite = {
   blogEntries: 5,
@@ -44,7 +42,7 @@ type BlogSite = CollectionSite & {
   license: {
     name: string;
     href: string;
-  }
+  };
 };
 
 export const BLOG: BlogSite = {
@@ -71,9 +69,9 @@ type ContactInfo = {
   type: string;
   href: string;
   displayAs?: string;
-}
+};
 
-type ContactSite = ContactInfo[]
+type ContactSite = ContactInfo[];
 
 export const CONTACT: ContactSite = [
   {

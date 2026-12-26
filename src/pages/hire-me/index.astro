@@ -5,7 +5,7 @@ import RootPageIndex from "@components/RootPageIndex.astro";
 import { CONTACT } from "@consts";
 
 const linkedInContact = CONTACT.find((contact) => contact.type === "LinkedIn")!;
-const emailContant = CONTACT.find((contact) => contact.type === "Email")!;
+const emailContact = CONTACT.find((contact) => contact.type === "Email")!;
 ---
 
 <RootPageIndex title="Hire me" searchable>
@@ -13,15 +13,18 @@ const emailContant = CONTACT.find((contact) => contact.type === "Email")!;
     <p class="mb-1">I prefer being contacted by email:</p>
     <section>
       <ArrowCardButton
-        href={emailContant.href}
-        text={emailContant.displayAs ?? emailContant.type}
+        href={emailContact.href}
+        text={emailContact.displayAs ?? emailContact.type}
         openInNewTab
       />
     </section>
   </div>
 
   <div class="animate mb-4">
-    <p class="mb-1">If you're looking for my professional history, my LinkedIn profile has all the details:</p>
+    <p class="mb-1">
+      If you're looking for my professional history, my LinkedIn profile has all
+      the details:
+    </p>
     <section>
       <ArrowCardButton
         href={linkedInContact.href}

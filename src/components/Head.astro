@@ -1,24 +1,8 @@
 ---
 import "../styles/global.css";
 
-import "@fontsource/geist-sans/100.css";
-import "@fontsource/geist-sans/200.css";
-import "@fontsource/geist-sans/300.css";
-import "@fontsource/geist-sans/400.css";
-import "@fontsource/geist-sans/500.css";
-import "@fontsource/geist-sans/600.css";
-import "@fontsource/geist-sans/700.css";
-import "@fontsource/geist-sans/800.css";
-import "@fontsource/geist-sans/900.css";
-import "@fontsource/geist-mono/100.css";
-import "@fontsource/geist-mono/200.css";
-import "@fontsource/geist-mono/300.css";
-import "@fontsource/geist-mono/400.css";
-import "@fontsource/geist-mono/500.css";
-import "@fontsource/geist-mono/600.css";
-import "@fontsource/geist-mono/700.css";
-import "@fontsource/geist-mono/800.css";
-import "@fontsource/geist-mono/900.css";
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
 
 import { CONTACT, GLOBAL } from "../consts";
 import { resolvePath } from "@lib/utils";
@@ -78,24 +62,15 @@ const ogImageFullUrl = new URL(resolvePath(ogImage), Astro.site);
 {description && <meta property="twitter:description" content={description} />}
 {twitterHandle && <meta property="twitter:site" content={twitterHandle} />}
 
-<!-- PageFind -->
-<link href={resolvePath("/pagefind/pagefind-ui.css")} rel="stylesheet" />
-<script is:inline src={resolvePath("/pagefind/pagefind-ui.js")}></script>
-
 <!-- Logo -->
-{
-  GLOBAL.logo && (
-    <div
-      id="logo-srcs"
-      style="display: none;"
-      data-dark-src={resolvePath(GLOBAL.logo.darkThemeSrc, Astro.url.pathname)}
-      data-light-src={resolvePath(
-        GLOBAL.logo.lightThemeSrc,
-        Astro.url.pathname,
-      )}
-    />
-  )
-}
+{GLOBAL.logo && (
+  <div
+    id="logo-srcs"
+    style="display: none"
+    data-dark-src={resolvePath(GLOBAL.logo.darkThemeSrc, Astro.url.pathname)}
+    data-light-src={resolvePath(GLOBAL.logo.lightThemeSrc, Astro.url.pathname)}
+  />
+)}
 
 <script is:inline>
   function init() {
